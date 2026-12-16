@@ -6,11 +6,11 @@ workflow**, on the same local change, with the same checklist.
 ## Setup (once)
 
 ```bash
-git clone https://github.com/Kaushal-SF/agentic-code-review-workflow
+git clone https://github.com/Kaushal-Patel-Simform/Agentic-code-review-workflow.git
 ```
 
 ```bash
-cd agentic-code-review-workflow && npm install
+cd Agentic-code-review-workflow && npm install
 ```
 
 Open the folder in VS Code. You need the **Claude Code** extension (or
