@@ -37,18 +37,11 @@ install anything else.
 
 ## Try it in 5 minutes
 
-The buggy Users feature is on the `feature/users` branch. Bring it into `main`
-as uncommitted changes, review it, then compare with the fixed version on
-`solution`.
+The reviewers check changes you haven't committed yet. The code on `main`
+is the fixed version, so make a change first.
 
-1. Bring in the buggy feature as **staged** changes:
-
-   ```bash
-   git fetch origin
-   git checkout origin/feature/users -- src
-   ```
-
-   To see them as **unstaged** changes instead, run `git restore --staged src`.
+1. Edit a component in `src/`. For example, in a component that calls the
+   API, remove the error handling, or let a button submit twice.
 
 2. In the Claude panel, type one of these:
 
@@ -57,25 +50,18 @@ as uncommitted changes, review it, then compare with the fixed version on
    /review-general
    ```
 
+   Run `/review-local staged` if you only want your staged changes reviewed.
+
 3. Read the report in `.review-output/` (git-ignored). Each finding has a
    severity, what the user sees, and the exact fix code. The reviewer then
    asks which fixes to apply.
 
-4. Compare with the real fixes:
-
-   ```bash
-   git diff main origin/solution -- src
-   ```
-
-5. Put `main` back when you're done:
+4. Undo your test change when you're done:
 
    ```bash
    git restore --source=HEAD --staged --worktree src
    git clean -fd src
    ```
-
-For the full session script (custom agent vs. workflow, proof tests, the
-memory demo), see [DEMO.md](DEMO.md).
 
 ## The commands
 
@@ -144,15 +130,6 @@ Use the api-reviewer agent to review my local changes before I open a PR.
 | `review/general-review.md` | The generic rule list for `/review-general` |
 | `review/report-template.md` | The report format the two report-based reviewers follow |
 | `src/` | The demo app. The fake backend is in `src/mocks/` (MSW) |
-
-### Branches
-
-| Branch | What's on it |
-|---|---|
-| `main` | The base app and all the review tools |
-| `feature/users` | The change to review: the Users feature with planted bugs |
-| `solution` | The same feature with the bugs fixed |
-| `feature/projects` | A later feature, built on `solution`, that repeats two earlier mistakes (for the memory demo) |
 
 ## Use it in your own project
 
